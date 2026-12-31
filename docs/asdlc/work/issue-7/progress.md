@@ -25,3 +25,6 @@
 - Deploy run succeeded: https://github.com/Instantiate-Sandbox/purple-rabbit-club/actions/runs/52903765306 (commit e4c1491).
 - Tests: 153 pass (verify). Coverage min 0, no coverage artifact produced.
 - Browser check of catch feel/toast layout remains with the team (post-rollout).
+
+## Learn phase
+- Memory written to .asdlc/app/memory/release-and-testing.md. No REQ file exists for issue 7, so nothing to mark built (PR #8).
