@@ -60,3 +60,11 @@ export const DIFFICULTIES: { id: Difficulty; name: string }[] = [
   { id: 'challenging', name: 'Challenging' },
   { id: 'impossible', name: 'Impossible' },
 ];
+
+/** The first colours are free; the rest (and every hat) are bought as cosmetics. */
+export const FREE_COLORS = 3;
+export function isCosmeticOwned(id: string, owned: string[]): boolean {
+  const ci = (COSMETICS.colors as readonly string[]).indexOf(id);
+  if (ci !== -1 && ci < FREE_COLORS) return true;
+  return owned.includes(id);
+}
