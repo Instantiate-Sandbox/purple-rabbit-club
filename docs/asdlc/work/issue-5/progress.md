@@ -30,3 +30,6 @@ Verify re-run: lint, typecheck, test, build all pass. Next phase: review (open P
 - Deploy run: https://github.com/Instantiate-Sandbox/purple-rabbit-club/actions/runs/52897778727 (success).
 - Tests: 138 passing. Coverage: not collected (coverage.min 0).
 - Still needs human: visual check of art and touch pad on a real device.
+
+## Learn phase
+- Wrote 2 memory notes; REQ-5 marked built.
