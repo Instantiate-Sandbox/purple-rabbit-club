@@ -27,9 +27,3 @@ Q1.2: No. Keep the party going so the player can catch the rest. Show a "Caught!
 Q1.3: Yes (current behaviour, goes to result). (proposed default accepted)
 Q1.4: Yes. It ends the party with the 'none' outcome, so the player is never stuck. (proposed default accepted)
 Q1.5: Yes, same behaviour for all tiers. (proposed default accepted)
-
-## Resolution
-- Q1.1 follow-up matches existing flow: all 3 rabbits home -> `care` phase (game.ts:31), an escape -> back into the maze. Result screen otherwise. Fix is mainly catch feedback, "n of m rescued" toast, "Leave party" button, and making sure the transition fires.
-- No REQ file (bug on existing behaviour).
-
-READY
