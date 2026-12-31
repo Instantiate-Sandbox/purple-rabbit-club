@@ -19,3 +19,8 @@ Implement done (tasks 1-9), verify.md written, all commands pass. Next phase: re
 
 ## Resume here
 Verify re-run: lint, typecheck, test, build all pass. Next phase: review (open PR). Needs human: visual checks per verify.md.
+
+## Review phase
+- Reviewed the full diff in the foreground (per feedback.md). Found and fixed one bug: the touch Grab button dispatched a synthetic `keydown`, which `useInputMode` read as a real key press and switched to desktop mode, so the move pad vanished after the first Grab. The synthetic event is now tagged and ignored; test added.
+- lint, typecheck, test (138) and build pass.
+- Needs human: visual check of the art (no browser here); touch pad on a real iPad/iPhone; the "keyboard + mouse only" rule is relaxed for touch (move pad and Grab) per Q1.4.

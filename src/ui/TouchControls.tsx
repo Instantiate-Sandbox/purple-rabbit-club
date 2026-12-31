@@ -14,7 +14,11 @@ export default function TouchControls({ keys, onGrab }: { keys?: MutableRefObjec
   const set = keys ? keys.current : sharedKeys;
   useEffect(() => () => PAD.forEach((p) => set.delete(p.key)), [set]);
   if (mode !== 'touch') return null;
-  const grab = onGrab ?? (() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'e' })));
+  const grab = onGrab ?? (() => {
+    const ev = new KeyboardEvent('keydown', { key: 'e' });
+    Object.defineProperty(ev, 'fromTouchPad', { value: true });
+    window.dispatchEvent(ev);
+  });
   return (
     <div className="touch-controls">
       <div role="group" aria-label="Move pad" className="touch-pad">

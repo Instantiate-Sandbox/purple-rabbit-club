@@ -25,3 +25,13 @@ test('keydown flips touch to desktop', () => {
   });
   expect(result.current).toBe('desktop');
 });
+test('Grab-button synthetic keydown does not flip to desktop', () => {
+  mockMM(true);
+  const { result } = renderHook(() => useInputMode());
+  act(() => {
+    const ev = new KeyboardEvent('keydown', { key: 'e' });
+    Object.defineProperty(ev, 'fromTouchPad', { value: true });
+    window.dispatchEvent(ev);
+  });
+  expect(result.current).toBe('touch');
+});

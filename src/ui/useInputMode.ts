@@ -17,8 +17,12 @@ export function useInputMode(): InputMode {
   const [mode, setMode] = useState<InputMode>(detect);
   useEffect(() => {
     if (mode !== 'touch') return;
-    const onKey = () => setMode('desktop');
-    window.addEventListener('keydown', onKey, { once: true });
+    const onKey = (e: KeyboardEvent) => {
+      if ((e as KeyboardEvent & { fromTouchPad?: boolean }).fromTouchPad) return; // on-screen Grab, not a real key
+      setMode('desktop');
+      window.removeEventListener('keydown', onKey);
+    };
+    window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [mode]);
   return mode;
