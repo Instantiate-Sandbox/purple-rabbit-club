@@ -69,3 +69,7 @@ Phase: review. Open PR from asdlc/issue-2.
 ## Verify phase (round 4)
 - lint, typecheck, test (90 pass), build re-run fresh: all exit 0. CI on PR #4 passes. .github/workflows untouched.
 - Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
+
+## Review phase (round 3)
+- lint, typecheck, test (90 pass), build re-run: all exit 0. .github/workflows untouched. PR #4 CI was pending at check time.
+- Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
