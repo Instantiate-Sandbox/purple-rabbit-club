@@ -1,6 +1,6 @@
 # Verify: issue #7
 
-`pnpm lint`, `pnpm typecheck`, `pnpm test` (30 files, 154 tests) and `pnpm build` all pass.
+`pnpm lint`, `pnpm typecheck`, `pnpm test` (30 files, 153 tests, re-run in verify phase) and `pnpm build` all pass.
 
 | AC | Covered by |
 |---|---|

@@ -12,3 +12,6 @@
 
 ## Needs human
 - Real 3D catch feel and toast/button layout over the canvas need a browser check (none in the worker).
+
+## Verify phase
+- install, lint, typecheck, test (153 pass), build all pass. verify.md updated. Browser check remains under Needs human.
