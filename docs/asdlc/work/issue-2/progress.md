@@ -79,3 +79,7 @@ Phase: review. Open PR from asdlc/issue-2.
 - Deploy to GitHub Pages run 52889903914: success. Site: https://instantiate-sandbox.github.io/purple-rabbit-club/
 - Tests: 90 pass (last verify). Coverage: min 0, not collected.
 - Needs human: real-browser check of scenes (AC 4, 9, 20); follow-up issue for AC 17.
+
+## Learn phase
+- Wrote .asdlc/app/memory/workers-and-workflows.md; 2 gotchas added to CLAUDE.md; REQ-2 marked built.
+- Needs human: real-browser check of scenes (AC 4, 9, 20); follow-up issue for AC 17.

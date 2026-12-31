@@ -1,6 +1,8 @@
 ---
 id: REQ-2
-status: ready
+status: built
+pr: https://github.com/Instantiate-Sandbox/purple-rabbit-club/pull/4
+release: https://instantiate-sandbox.github.io/purple-rabbit-club/
 issue: 2
 ---
 # Purple Rabbit Club game

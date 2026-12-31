@@ -30,4 +30,5 @@ App overview: .asdlc/app/APP.md
 - No browsers in the worker: tests are unit/component (jsdom).
 
 ## Gotchas
-(None yet. Added by asdlc:retro.)
+- Workers cannot edit `.github/workflows/`; ask a person. After merging main, keep main's `.asdlc/repo.yaml` and this header.
+- WebGL scenes are unverifiable here; list browser checks (by AC) in the PR body.
