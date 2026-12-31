@@ -4,3 +4,6 @@ Intake done. Next phase: clarify (art direction questions: palette/mood, which p
 
 ## Resume here
 Clarify round 1 written to qa.md; awaiting answers.
+
+## Resume here
+Clarify complete (round 1 answered, READY). Next phase: spec. Note Q1.4: touch devices need touch-specific controls text.

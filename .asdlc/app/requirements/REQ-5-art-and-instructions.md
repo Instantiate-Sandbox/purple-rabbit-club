@@ -1,5 +1,5 @@
 ---
-status: draft
+status: ready
 issue: 5
 ---
 # REQ-5 Artistic visual overhaul and phase instructions overlay
