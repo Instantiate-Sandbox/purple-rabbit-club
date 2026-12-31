@@ -6,6 +6,7 @@ import type { Avatar } from '../logic/save';
 import AvatarMesh from './Avatar';
 import RabbitMesh from './RabbitMesh';
 import World from './World';
+import { Toon } from './Decor';
 import { nearestInteractable, stepMovement } from './controls';
 import { pickHidingSpots } from './hiding';
 import { useKeys } from './useKeys';
@@ -110,7 +111,7 @@ export default function SearchScene(props: Props) {
             {/* a bush to hide behind: smaller bush for easy spots, bigger for epic */}
             <mesh position={[0.4, 0.4, 0.5]}>
               <sphereGeometry args={[t === 'epic' ? 0.7 : 0.5, 8, 8]} />
-              <meshStandardMaterial color="#6d28d9" />
+              <Toon color="#6d28d9" />
             </mesh>
           </group>
         );
