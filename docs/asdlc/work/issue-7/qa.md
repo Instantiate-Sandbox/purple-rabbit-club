@@ -20,3 +20,16 @@ Q1.4 [nice-to-know] Should "Leave party" (and escape from a failed catch) be pos
 
 Q1.5 [nice-to-know] Does this apply to every rabbit tier (basic, normal, epic)?
   Proposed default: Yes, same behaviour for all tiers.
+
+## Answers
+Q1.1: the existing result screen (win, some, none), where the player can continue the cycle or shop. If you have enough rabbits, it should take you back home where you look after and care for them, until one escapes then it takes you back into the maze.
+Q1.2: No. Keep the party going so the player can catch the rest. Show a "Caught!" toast with "n of m rescued" and a visible "Leave party" button that ends the party at any time. Rabbits not caught are lost, as today. (proposed default accepted)
+Q1.3: Yes (current behaviour, goes to result). (proposed default accepted)
+Q1.4: Yes. It ends the party with the 'none' outcome, so the player is never stuck. (proposed default accepted)
+Q1.5: Yes, same behaviour for all tiers. (proposed default accepted)
+
+## Resolution
+- Q1.1 follow-up matches existing flow: all 3 rabbits home -> `care` phase (game.ts:31), an escape -> back into the maze. Result screen otherwise. Fix is mainly catch feedback, "n of m rescued" toast, "Leave party" button, and making sure the transition fires.
+- No REQ file (bug on existing behaviour).
+
+READY
