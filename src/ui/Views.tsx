@@ -1,10 +1,11 @@
-import { Suspense, lazy, useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useRef, useState } from 'react';
 import { makeRng } from '../logic/rng';
 import { drawSearchSeconds } from '../logic/timer';
 import { TIERS, type RabbitTier } from '../logic/types';
 import { useCountdown } from '../state/useCountdown';
 import { useGame } from '../state/GameContext';
 import CareHud from './CareHud';
+import ClubHud from './ClubHud';
 import Hud from './Hud';
 import MapPicker from './MapPicker';
 import Result from './Result';
@@ -87,9 +88,11 @@ function ClubRun() {
   const timer = useCountdown(seconds, paused, () => dispatch({ type: 'clubExpired' }));
   const touch = useInputMode() === 'touch';
   const inClub = TIERS.filter((t) => state!.rabbits[t] === 'club');
+  const total = useRef(inClub.length).current;
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
-      <Hud timer={timer} tip={touch ? 'The rabbits are at the party! Follow the glowing trail, then tap Grab.' : 'The rabbits are at the party! Follow the glowing trail, then press E or click.'} />
+      <Hud timer={timer} tip={touch ? 'The rabbits are at the party! Follow the glowing trail, then tap Grab. You can leave the party any time.' : 'The rabbits are at the party! Follow the glowing trail, then press E or click to grab. You can leave the party any time.'} />
+      <ClubHud rescued={total - inClub.length} total={total} onLeave={() => dispatch({ type: 'leaveClub' })} />
       <Suspense fallback={<Loading />}>
         <ClubMap seed={state!.seed} inClub={inClub} avatar={slot!.avatar} paused={paused} onCaught={(t) => dispatch({ type: 'retrieve', tier: t })} />
       </Suspense>

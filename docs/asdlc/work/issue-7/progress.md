@@ -6,3 +6,9 @@
 
 ## Plan phase
 - plan.md written (4 tasks). Next: implement (inline).
+
+## Implement phase
+- Tasks 1-4 done (leaveClub reducer, ClubHud, ClubRun wiring, ClubMap stable placement, verify.md).
+
+## Needs human
+- Real 3D catch feel and toast/button layout over the canvas need a browser check (none in the worker).

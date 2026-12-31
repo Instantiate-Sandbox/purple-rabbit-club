@@ -24,7 +24,9 @@ function trailFor(p: Vec3): Vec3[] {
 }
 
 function Club({ seed, inClub, avatar, paused, onCaught }: Props) {
-  const placed = useMemo(() => placeClubRabbits(seed, inClub), [seed, inClub]);
+  // Placement is fixed from the party-start list so a catch never moves the remaining rabbits.
+  const [startTiers] = useState(inClub);
+  const placed = useMemo(() => placeClubRabbits(seed, startTiers), [seed, startTiers]);
   const keys = useKeys(!paused);
   const pos = useRef<Vec3>([0, 0, 0]);
   const player = useRef<{ position: { set: (x: number, y: number, z: number) => void } }>(null);
