@@ -1,19 +1,18 @@
 # Contract between this repo and the ASDLC harness. Agents run THESE commands.
-# The repo has no code yet (README only), so every command is null. Fill them in with the first feature PR.
 version: 1
 app: purple-rabbit-club
 role: [home]
-stack: []                # no stack detected yet
+stack: [react]
 home_repo: Instantiate-Sandbox/purple-rabbit-club
 default_branch: main
 commands:
-  install:   null
-  lint:      null
-  typecheck: null
-  test:      null
+  install:   pnpm install --frozen-lockfile
+  lint:      pnpm lint
+  typecheck: pnpm typecheck
+  test:      pnpm test
   coverage:  null
   e2e:       null
-  build:     null
+  build:     pnpm build
 coverage:
   min: 0
   ratchet: true
