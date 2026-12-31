@@ -13,3 +13,8 @@ Phase: implement. Read plan.md (9 tasks) and spec.md. Repo not onboarded; Task 1
 
 ## Plan phase
 - plan.md written: 9 tasks, each ~1h with tests; AC coverage mapped at the end of the plan.
+
+## Implement phase
+- Task 1–4 done (scaffold, core logic, save, economy/care/unlocks). lint/typecheck/test/build pass.
+- Change: the push of `.github/workflows/*` is rejected (app token lacks `workflows` permission). Workflow files are kept in `docs/asdlc/work/issue-2/workflows/` (deploy.yml, ci.yml); a person must copy them to `.github/workflows/`.
+- Design choice: `reduce` also handles `buy` and `careAction` (auto-escape when care count reaches `careRequired`).
