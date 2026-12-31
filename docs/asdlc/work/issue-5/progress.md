@@ -13,3 +13,6 @@ Spec written (spec.md, 20 ACs). Next phase: plan. Assumption to flag: touch-only
 
 ## Resume here
 Plan written (plan.md, 9 tasks). Next phase: implement.
+
+## Resume here
+Implement done (tasks 1-9), verify.md written, all commands pass. Next phase: review (open PR). See verify.md "Needs human" for visual checks.
