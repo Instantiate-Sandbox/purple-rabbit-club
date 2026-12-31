@@ -45,3 +45,7 @@ Phase: review. Open PR from asdlc/issue-2.
 - lint, typecheck, test, build re-run locally: all pass. CI on PR #4 checked after push (see below).
 - Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20) — listed in PR body.
 - CI on PR #4 passes; merged main into branch (kept app CLAUDE.md/repo.yaml); PR body lists browser checks.
+
+## Verify phase (round 2)
+- lint, typecheck, test, build re-run fresh: all exit 0. CI on PR #4 passes.
+- Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
