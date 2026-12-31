@@ -34,9 +34,3 @@ Q1.4: Only missing rabbits are hidden on the chosen map; once all 3 are home the
 Q1.5: Lavender Meadow, Violet Forest, Amethyst Caves, Lilac Beach, Twilight Town. They differ in layout and decoration and the player can switch map when starting a new search. (proposed default accepted)
 Q1.6: Coins are a running total shown on screen (and can unlock extra avatar colours/hats). Avatars: 6 preset characters plus a colour choice, changeable from a menu at any time. 5 super Avatars can be unlocked one at a time by finding 3 epic rabbits (these are quite hard to find). The coins can also buy food and water. You can also upgrade your hotel with the coins.
 Q1.7: WASD/arrows to move, mouse to look/click, E/click to interact, Esc for menu, Double F for fullscreen (and to return back to non full screen). Multiple named save slots in localStorage with a resume list. Vite base path set to /purple-rabbit-club/ and deploy via GitHub Actions Pages workflow on push to main.
-
-## Assumptions for spec (unanswered details; spec picks tunable defaults)
-- Search time is random per cycle, capped at 5 min; Easy/Challenging/Impossible scale the range (e.g. 5/3/1 min max).
-- Epic rabbits: 3 per super avatar, hidden very well; prices for food/water/upgrades are tunable constants.
-
-READY
