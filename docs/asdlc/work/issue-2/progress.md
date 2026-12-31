@@ -65,3 +65,7 @@ Phase: review. Open PR from asdlc/issue-2.
 
 ## Implement phase (team feedback round 3)
 - Restored main's full .asdlc/repo.yaml structure (stack [react], pnpm commands) and CLAUDE.md managed header + conventions with project sections added. .github/workflows untouched.
+
+## Verify phase (round 4)
+- lint, typecheck, test (90 pass), build re-run fresh: all exit 0. CI on PR #4 passes. .github/workflows untouched.
+- Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
