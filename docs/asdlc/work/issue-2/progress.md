@@ -62,3 +62,6 @@ Phase: review. Open PR from asdlc/issue-2.
 ## Review phase (round 2)
 - Branch up to date, .github/workflows untouched. CI on PR #4 passes. PR body lists browser checks.
 - Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
+
+## Implement phase (team feedback round 3)
+- Restored main's full .asdlc/repo.yaml structure (stack [react], pnpm commands) and CLAUDE.md managed header + conventions with project sections added. .github/workflows untouched.
