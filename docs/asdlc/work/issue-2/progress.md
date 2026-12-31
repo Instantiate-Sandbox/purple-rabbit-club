@@ -58,3 +58,7 @@ Phase: review. Open PR from asdlc/issue-2.
 ## Verify phase (round 3)
 - lint, typecheck, test (90 pass), build re-run fresh: all exit 0. CI on PR #4 passes.
 - Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
+
+## Review phase (round 2)
+- Branch up to date, .github/workflows untouched. CI on PR #4 passes. PR body lists browser checks.
+- Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
