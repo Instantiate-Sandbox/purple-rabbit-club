@@ -9,6 +9,8 @@ import Hud from './Hud';
 import MapPicker from './MapPicker';
 import Result from './Result';
 import Shop from './Shop';
+import TouchControls from './TouchControls';
+import { useInputMode } from './useInputMode';
 
 const SearchScene = lazy(() => import('../scene/SearchScene'));
 const ClubMap = lazy(() => import('../scene/ClubMap'));
@@ -24,6 +26,7 @@ export function Loading() {
 }
 
 const HINT = 'Move: W A S D / arrows · Look: drag · Grab: E or click · Menu: Esc';
+const TOUCH_HINT = 'Move: drag the pad · Look: drag · Grab: tap the rabbit or Grab';
 
 function SearchRun() {
   const { state, slot, dispatch, paused } = useGame();
@@ -31,7 +34,8 @@ function SearchRun() {
   const timer = useCountdown(seconds, paused, () => dispatch({ type: 'searchExpired' }));
   const [near, setNear] = useState<RabbitTier | null>(null);
   const hidden = TIERS.filter((t) => state!.rabbits[t] === 'hidden');
-  const tip = near ? 'Press E or click to grab the rabbit!' : state!.cycle === 1 ? HINT : undefined;
+  const touch = useInputMode() === 'touch';
+  const tip = near ? (touch ? 'Tap Grab to grab the rabbit!' : 'Press E or click to grab the rabbit!') : state!.cycle === 1 ? (touch ? TOUCH_HINT : HINT) : undefined;
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       <Hud timer={timer} tip={tip} />
@@ -46,6 +50,7 @@ function SearchRun() {
           onNear={setNear}
         />
       </Suspense>
+      <TouchControls />
     </div>
   );
 }
@@ -80,13 +85,15 @@ function ClubRun() {
   const { state, slot, dispatch, paused } = useGame();
   const seconds = useMemo(() => drawSearchSeconds(state!.difficulty, makeRng(state!.seed ^ 0xabc)), [state]);
   const timer = useCountdown(seconds, paused, () => dispatch({ type: 'clubExpired' }));
+  const touch = useInputMode() === 'touch';
   const inClub = TIERS.filter((t) => state!.rabbits[t] === 'club');
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
-      <Hud timer={timer} tip="The rabbits are at the party! Follow the glowing trail, then press E or click." />
+      <Hud timer={timer} tip={touch ? 'The rabbits are at the party! Follow the glowing trail, then tap Grab.' : 'The rabbits are at the party! Follow the glowing trail, then press E or click.'} />
       <Suspense fallback={<Loading />}>
         <ClubMap seed={state!.seed} inClub={inClub} avatar={slot!.avatar} paused={paused} onCaught={(t) => dispatch({ type: 'retrieve', tier: t })} />
       </Suspense>
+      <TouchControls />
     </div>
   );
 }

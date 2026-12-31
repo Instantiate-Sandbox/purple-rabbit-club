@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react';
 
+/** Held keys shared between the keyboard listener and the on-screen touch pad. */
+export const sharedKeys = new Set<string>();
+
 /** Tracks held movement keys (lower-cased). Cleared when paused or the window loses focus. */
 export function useKeys(enabled: boolean) {
-  const keys = useRef(new Set<string>());
+  const keys = useRef(sharedKeys);
   useEffect(() => {
     const set = keys.current;
     if (!enabled) set.clear();

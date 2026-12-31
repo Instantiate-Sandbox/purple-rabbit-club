@@ -113,3 +113,16 @@ test('save failure shows notice via App-level flag', async () => {
   expect(await screen.findByText(/can't be saved/)).toBeInTheDocument();
   spy.mockRestore();
 });
+
+describe('Controls card by input mode', () => {
+  const orig = window.matchMedia;
+  afterEach(() => { window.matchMedia = orig; });
+  test('touch wording', async () => {
+    window.matchMedia = ((q: string) => ({ matches: true, media: q })) as never;
+    const { default: Controls } = await import('./Controls');
+    const { render: r, screen: sc } = await import('@testing-library/react');
+    r(<Controls />);
+    expect(sc.getByText(/drag the pad/i)).toBeInTheDocument();
+    expect(sc.queryByText(/W A S D/)).toBeNull();
+  });
+});

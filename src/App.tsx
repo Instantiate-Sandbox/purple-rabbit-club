@@ -4,6 +4,7 @@ import { GameProvider, useGame } from './state/GameContext';
 import { registerFullscreenToggle } from './scene/controls';
 import EscMenu from './ui/EscMenu';
 import Footer from './ui/Footer';
+import Instructions from './ui/Instructions';
 import Intro from './ui/Intro';
 import SlotList from './ui/SlotList';
 import { CareView, ClubView, MenuView, ResultView, SearchView } from './ui/Views';
@@ -43,6 +44,7 @@ function Screens() {
       <div className="main">
         {saveFailed && <p className="notice" role="status">Your progress can't be saved right now, but you can keep playing.</p>}
         {body}
+        {introDone && state && <Instructions phase={state.phase} />}
         {slot && paused && <EscMenu />}
       </div>
     </>

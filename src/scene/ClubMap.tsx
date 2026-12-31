@@ -5,6 +5,8 @@ import { attemptCatch, placeClubRabbits, startCatch, type CatchState } from '../
 import type { RabbitTier, Vec3 } from '../logic/types';
 import AvatarMesh from './Avatar';
 import RabbitMesh from './RabbitMesh';
+import { Toon } from './Decor';
+import Particles from './Particles';
 import { nearestInteractable, stepMovement } from './controls';
 import { useKeys } from './useKeys';
 
@@ -81,12 +83,14 @@ function Club({ seed, inClub, avatar, paused, onCaught }: Props) {
 
   return (
     <>
-      <color attach="background" args={['#4c1d95']} />
-      <ambientLight intensity={0.9} />
+      <color attach="background" args={['#2e1065']} />
+      <fog attach="fog" args={['#4c1d95', 18, 60]} />
+      <Particles color="#f0abfc" area={18} />
+      <ambientLight intensity={0.8} color="#e9d5ff" />
       <pointLight position={[0, 8, 0]} intensity={60} color="#f0abfc" />
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[40, 40]} />
-        <meshStandardMaterial color="#6b5b95" />
+        <Toon color="#6b5b95" />
       </mesh>
       {placed.decoys.map((d, i) => (
         <group key={i} position={d}>
@@ -108,7 +112,7 @@ function Club({ seed, inClub, avatar, paused, onCaught }: Props) {
                 i >= c.trailStep ? (
                   <mesh key={i} position={[n[0], 0.1, n[2]]} rotation={[-Math.PI / 2, 0, 0]}>
                     <circleGeometry args={[0.5, 12]} />
-                    <meshStandardMaterial color="#facc15" emissive="#facc15" emissiveIntensity={i === c.trailStep ? 1 : 0.2} />
+                    <Toon color="#facc15" emissive="#facc15" emissiveIntensity={i === c.trailStep ? 1 : 0.2} />
                   </mesh>
                 ) : null,
               )}
