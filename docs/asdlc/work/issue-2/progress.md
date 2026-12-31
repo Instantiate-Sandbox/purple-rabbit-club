@@ -20,3 +20,10 @@ Phase: implement. Read plan.md (9 tasks) and spec.md. Repo not onboarded; Task 1
 - Design choice: `reduce` also handles `buy` and `careAction` (auto-escape when care count reaches `careRequired`).
 - Tasks 5–9 done: theme/contrast, menus, search/care/club scenes, App integration, README, verify.md. All checks pass.
 - Needs human: see verify.md (copy workflows to .github/workflows; enable Pages; visual WebGL check).
+
+## Verify phase
+- Re-ran lint, typecheck, test, build fresh: all exit 0. verify.md AC mapping confirmed.
+- Needs human: copy workflows to .github/workflows; enable Pages (GitHub Actions); visual WebGL check (no browser here).
+
+## Resume here
+Phase: review. Open PR from asdlc/issue-2.
