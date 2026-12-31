@@ -7,3 +7,6 @@ Clarify round 1 written to qa.md; awaiting answers.
 
 ## Resume here
 Clarify complete (round 1 answered, READY). Next phase: spec. Note Q1.4: touch devices need touch-specific controls text.
+
+## Resume here
+Spec written (spec.md, 20 ACs). Next phase: plan. Assumption to flag: touch-only move pad/Grab button added per Q1.4. Visual check of art needs a human (no browser).
