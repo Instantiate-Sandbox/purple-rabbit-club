@@ -46,3 +46,5 @@ input[type=text] { font: inherit; padding: 12px; border-radius: 12px; border: 3p
 .touch-btn { pointer-events: auto; touch-action: none; user-select: none; min-width: 44px; min-height: 44px; font: inherit; font-weight: bold; border-radius: 50%; border: 3px solid var(--white); background: var(--violet); color: var(--white); }
 .touch-w { grid-column: 2; grid-row: 1; } .touch-a { grid-column: 1; grid-row: 2; } .touch-s { grid-column: 2; grid-row: 3; } .touch-d { grid-column: 3; grid-row: 2; }
 .touch-grab { width: 88px; height: 88px; }
+.leave-btn { position: absolute; top: 8px; right: 8px; z-index: 6; font-size: 1rem; padding: 8px 18px; margin: 0; }
+.catch-toast { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 6; pointer-events: none; background: rgba(30, 10, 60, .92); color: var(--white); border: 2px solid var(--warn); border-radius: 14px; padding: 10px 20px; font-weight: bold; box-shadow: 0 0 16px rgba(253, 230, 138, .4); }

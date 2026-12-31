@@ -66,6 +66,7 @@ export function reduce(state: GameState, action: GameAction): GameState {
       const s: GameState = { ...state, rabbits: { ...state.rabbits, [action.tier]: 'home' } };
       return count(s, 'club') === 0 ? finishClub(s) : s;
     }
+    case 'leaveClub':
     case 'clubExpired':
       return state.phase === 'club' ? finishClub(state) : state;
     case 'continueCycle': {

@@ -74,3 +74,56 @@ test('intro is shown once only', async () => {
   expect(screen.queryByRole('region', { name: 'Introduction' })).toBeNull();
   expect(screen.getByRole('button', { name: 'New game' })).toBeInTheDocument();
 });
+
+async function toClub(u: ReturnType<typeof userEvent.setup>) {
+  await u.click(screen.getByRole('button', { name: 'Skip' }));
+  await u.click(screen.getByRole('button', { name: 'New game' }));
+  await u.type(screen.getByLabelText('Your name'), 'Robin');
+  await u.click(screen.getByRole('button', { name: 'Start' }));
+  await u.click(screen.getByRole('button', { name: 'Start' }));
+  for (const t of ['basic', 'normal', 'epic']) await u.click(await screen.findByRole('button', { name: `find ${t}` }));
+  await screen.findByRole('button', { name: /Pet/ });
+  for (let i = 0; i < 12; i++) await u.click(screen.getByRole('button', { name: /Pet/ }));
+  await screen.findByRole('button', { name: 'catch basic' });
+}
+
+test('club: Leave party visible, catch toast, leave after one catch, continue searches', async () => {
+  const u = userEvent.setup();
+  render(<App />);
+  await toClub(u);
+  expect(screen.getByRole('button', { name: 'Leave party' })).toBeEnabled();
+  expect(screen.getByText(/leave the party any time/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Instantiate/ })).toBeInTheDocument();
+  await u.click(screen.getByRole('button', { name: 'catch basic' }));
+  expect(screen.getByRole('status')).toHaveTextContent('Caught! 1 of 3 rescued');
+  await u.click(screen.getByRole('button', { name: 'catch normal' }));
+  expect(screen.getByRole('status')).toHaveTextContent('Caught! 2 of 3 rescued');
+  await u.click(screen.getByRole('button', { name: 'Leave party' }));
+  expect(await screen.findByText(/Nearly there/)).toBeInTheDocument();
+  await u.click(screen.getByRole('button', { name: 'Continue' }));
+  expect(await screen.findByRole('button', { name: /find epic/ })).toBeInTheDocument();
+});
+
+test('club: catching the last rabbit goes to result without errors; continue goes to care', async () => {
+  const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const u = userEvent.setup();
+  render(<App />);
+  await toClub(u);
+  for (const t of ['basic', 'normal', 'epic']) await u.click(screen.getByRole('button', { name: `catch ${t}` }));
+  expect(await screen.findByText(/You did it/)).toBeInTheDocument();
+  await u.click(screen.getByRole('button', { name: 'Continue' }));
+  expect(await screen.findByText('Rabbit hotel')).toBeInTheDocument();
+  expect(err).not.toHaveBeenCalled();
+});
+
+test('club: leave with none caught, and Leave works after pause menu', async () => {
+  const u = userEvent.setup();
+  render(<App />);
+  await toClub(u);
+  await u.keyboard('{Escape}');
+  expect(screen.getByRole('dialog', { name: 'Menu' })).toBeInTheDocument();
+  await u.click(screen.getByRole('button', { name: 'Resume' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  await u.click(screen.getByRole('button', { name: 'Leave party' }));
+  expect(await screen.findByText(/Oh dear/)).toBeInTheDocument();
+});
