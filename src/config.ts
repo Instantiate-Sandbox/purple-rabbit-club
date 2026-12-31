@@ -72,3 +72,4 @@ export function isCosmeticOwned(id: string, owned: string[]): boolean {
 /** Ambient scene budgets (twilight look). */
 export const PARTICLE_COUNT = 80;
 export const STAR_COUNT = 200;
+export const CATCH_TOAST_MS = 3000;
