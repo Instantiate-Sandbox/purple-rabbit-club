@@ -38,3 +38,9 @@ Phase: review. Open PR from asdlc/issue-2.
 - Not fixable here: `main` has `.github/workflows/pages.yml` that uploads the unbuilt root; deleting/replacing it and adding `deploy.yml`/`ci.yml` needs the `workflows` permission, which the push token lacks.
 - Needs human: on merge, delete `.github/workflows/pages.yml` and copy `docs/asdlc/work/issue-2/workflows/{ci,deploy}.yml` to `.github/workflows/` (one deploy workflow only, avoids `pages` concurrency race); enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
 - Known minor gap accepted: reloading mid-search restarts that search timer (AC 17 deviation, noted in verify.md).
+
+## Implement phase (team feedback round 2)
+- Pulled branch: ci.yml and deploy.yml are in .github/workflows (added by a person); old pages.yml removed from main. I did not touch .github/workflows.
+- Untracked feedback.md again (harness file). Removed parked workflow copies under docs/ are left as-is (harmless).
+- lint, typecheck, test, build re-run locally: all pass. CI on PR #4 checked after push (see below).
+- Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20) — listed in PR body.
