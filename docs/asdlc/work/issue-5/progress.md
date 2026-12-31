@@ -1,0 +1,3 @@
+# Progress: issue 5
+## Resume here
+Intake done. Next phase: clarify (art direction questions: palette/mood, which phases need instructions, overlay toggle).
