@@ -30,7 +30,7 @@ input[type=text] { font: inherit; padding: 12px; border-radius: 12px; border: 3p
 .swatch[aria-pressed=true] { outline: 4px solid var(--warn); }
 .spinner { width: 48px; height: 48px; border: 6px solid var(--lilac); border-top-color: var(--orchid); border-radius: 50%; animation: spin 1s linear infinite; margin: 24px auto; }
 @keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } * { scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 :root { --hud-top-offset: 56px; --footer-h: 48px; }
 .instructions-wrap { position: fixed; top: var(--hud-top-offset); right: 12px; z-index: 10; max-width: min(320px, calc(100vw - 24px)); max-height: calc(100vh - var(--footer-h) - var(--hud-top-offset) - 12px); overflow: auto; pointer-events: none; }
 .instructions { position: relative; background: rgba(245, 240, 255, .7); color: var(--ink); border-radius: 16px; padding: 12px 44px 10px 14px; font-size: 14px; text-align: left; }
