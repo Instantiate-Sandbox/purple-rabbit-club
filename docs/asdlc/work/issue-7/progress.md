@@ -19,3 +19,9 @@
 ## Review phase
 - feedback.md (team): "release it, I'll test after rollout". Noted; browser check in Needs human is accepted by the team and will be tested post-release.
 - Opening PR.
+
+## Release phase
+- PR #8 merged. No release-please/tag flow; release = GitHub Pages deploy on main.
+- Deploy run succeeded: https://github.com/Instantiate-Sandbox/purple-rabbit-club/actions/runs/52903765306 (commit e4c1491).
+- Tests: 153 pass (verify). Coverage min 0, no coverage artifact produced.
+- Browser check of catch feel/toast layout remains with the team (post-rollout).
