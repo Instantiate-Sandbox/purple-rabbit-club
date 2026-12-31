@@ -73,3 +73,9 @@ Phase: review. Open PR from asdlc/issue-2.
 ## Review phase (round 3)
 - lint, typecheck, test (90 pass), build re-run: all exit 0. .github/workflows untouched. PR #4 CI was pending at check time.
 - Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
+
+## Release phase
+- PR #4 merged 2026-12-31T02:55Z. No release PR open; repo has no tag/release flow (Pages deploy only).
+- Deploy to GitHub Pages run 52889903914: success. Site: https://instantiate-sandbox.github.io/purple-rabbit-club/
+- Tests: 90 pass (last verify). Coverage: min 0, not collected.
+- Needs human: real-browser check of scenes (AC 4, 9, 20); follow-up issue for AC 17.
