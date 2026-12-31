@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { tick, type TimerState } from '../logic/timer';
 
-/** Counts down by wall-clock deltas; does not advance while paused or the tab is hidden. */
-export function useCountdown(totalSeconds: number, paused: boolean, onExpire: () => void, resetKey: unknown): TimerState {
+/**
+ * Counts down by wall-clock deltas; does not advance while paused or the tab is hidden.
+ * Remount the consuming component (change its `key`) to restart with a new total.
+ */
+export function useCountdown(totalSeconds: number, paused: boolean, onExpire: () => void): TimerState {
   const [t, setT] = useState<TimerState>({ remaining: totalSeconds, total: totalSeconds });
   const expire = useRef(onExpire);
-  expire.current = onExpire;
   const fired = useRef(false);
 
   useEffect(() => {
-    setT({ remaining: totalSeconds, total: totalSeconds });
-    fired.current = false;
-  }, [totalSeconds, resetKey]);
+    expire.current = onExpire;
+  });
 
   useEffect(() => {
     let last = performance.now();

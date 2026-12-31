@@ -18,3 +18,5 @@ Phase: implement. Read plan.md (9 tasks) and spec.md. Repo not onboarded; Task 1
 - Task 1–4 done (scaffold, core logic, save, economy/care/unlocks). lint/typecheck/test/build pass.
 - Change: the push of `.github/workflows/*` is rejected (app token lacks `workflows` permission). Workflow files are kept in `docs/asdlc/work/issue-2/workflows/` (deploy.yml, ci.yml); a person must copy them to `.github/workflows/`.
 - Design choice: `reduce` also handles `buy` and `careAction` (auto-escape when care count reaches `careRequired`).
+- Tasks 5–9 done: theme/contrast, menus, search/care/club scenes, App integration, README, verify.md. All checks pass.
+- Needs human: see verify.md (copy workflows to .github/workflows; enable Pages; visual WebGL check).

@@ -42,6 +42,8 @@ export function GameProvider({ children, initial = null }: { children: ReactNode
   useEffect(() => {
     if (!slot) return;
     const ok = saveSlot(slot);
+    // Syncing React state with an external system (localStorage) after a save.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSaveFailed(!ok);
     setList(listSlots());
   }, [slot]);
