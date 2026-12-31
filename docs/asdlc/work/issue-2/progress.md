@@ -27,3 +27,8 @@ Phase: implement. Read plan.md (9 tasks) and spec.md. Repo not onboarded; Task 1
 
 ## Resume here
 Phase: review. Open PR from asdlc/issue-2.
+
+## Review phase
+- Per team feedback, review done in the foreground (no agent/background task). lint, typecheck, test (90 pass) and build re-run: all pass. Manual check: no network calls, footer link present, search cap 300 s.
+- PR opened from asdlc/issue-2.
+- Needs human: copy workflows to .github/workflows; enable Pages (GitHub Actions); visual WebGL check in a real browser.
