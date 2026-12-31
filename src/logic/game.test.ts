@@ -91,3 +91,35 @@ test('after a win, continue goes to care with new seed', () => {
   expect(n.care.count).toBe(0);
   expect(n.seed).not.toBe(s.seed);
 });
+
+describe.each(['basic', 'normal', 'epic'] as const)('leaveClub (%s)', (tier) => {
+  test('retrieve leaves others at club', () => {
+    const s = reduce(club(), { type: 'retrieve', tier });
+    expect(s.phase).toBe('club');
+    expect(s.rabbits[tier]).toBe('home');
+  });
+  test('leave after one catch: some, others lost', () => {
+    const s = reduce(reduce(club(), { type: 'retrieve', tier }), { type: 'leaveClub' });
+    expect(s.phase).toBe('result');
+    expect(s.lastOutcome).toBe('some');
+    expect(s.rabbits[tier]).toBe('home');
+    expect(Object.values(s.rabbits).filter((v) => v === 'lost')).toHaveLength(2);
+  });
+});
+test('leaveClub with none caught: none, all lost', () => {
+  const s = reduce(club(), { type: 'leaveClub' });
+  expect(s.phase).toBe('result');
+  expect(s.lastOutcome).toBe('none');
+  expect(Object.values(s.rabbits)).toEqual(['lost', 'lost', 'lost']);
+});
+test('leaveClub outside club is a no-op, and idempotent', () => {
+  const sr = base({ phase: 'search' });
+  expect(reduce(sr, { type: 'leaveClub' })).toBe(sr);
+  const r = reduce(club(), { type: 'leaveClub' });
+  expect(reduce(r, { type: 'leaveClub' })).toBe(r);
+});
+test('last rabbit retrieved after two caught: win', () => {
+  let s = club();
+  for (const t of ['basic', 'normal', 'epic'] as const) s = reduce(s, { type: 'retrieve', tier: t });
+  expect(s.lastOutcome).toBe('win');
+});

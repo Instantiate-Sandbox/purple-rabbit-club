@@ -40,6 +40,7 @@ export type GameAction =
   | { type: 'escape' }
   | { type: 'retrieve'; tier: RabbitTier }
   | { type: 'clubExpired' }
+  | { type: 'leaveClub' }
   | { type: 'continueCycle' }
   | { type: 'buy'; item: ShopItem }
   | { type: 'goMenu' };
