@@ -54,3 +54,7 @@ Phase: review. Open PR from asdlc/issue-2.
 - Removed stale parked workflow copies; fixed verify.md's stale "copy workflows" note. .github/workflows untouched. CI on PR #4 passes.
 - Not changed: .asdlc/repo.yaml (kept as merged from main). Follow-up for AC 17 (reload mid-search restarts timer) to be filed by a person.
 - Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
+
+## Verify phase (round 3)
+- lint, typecheck, test (90 pass), build re-run fresh: all exit 0. CI on PR #4 passes.
+- Needs human: enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
