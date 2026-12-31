@@ -10,3 +10,6 @@ Clarify complete (round 1 answered, READY). Next phase: spec. Note Q1.4: touch d
 
 ## Resume here
 Spec written (spec.md, 20 ACs). Next phase: plan. Assumption to flag: touch-only move pad/Grab button added per Q1.4. Visual check of art needs a human (no browser).
+
+## Resume here
+Plan written (plan.md, 9 tasks). Next phase: implement.
