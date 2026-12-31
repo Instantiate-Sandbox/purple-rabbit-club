@@ -24,3 +24,9 @@ Verify re-run: lint, typecheck, test, build all pass. Next phase: review (open P
 - Reviewed the full diff in the foreground (per feedback.md). Found and fixed one bug: the touch Grab button dispatched a synthetic `keydown`, which `useInputMode` read as a real key press and switched to desktop mode, so the move pad vanished after the first Grab. The synthetic event is now tagged and ignored; test added.
 - lint, typecheck, test (138) and build pass.
 - Needs human: visual check of the art (no browser here); touch pad on a real iPad/iPhone; the "keyboard + mouse only" rule is relaxed for touch (move pad and Grab) per Q1.4.
+
+## Release phase
+- PR #6 merged 2026-12-31. No release-please PR open; no tags (repo publishes via GitHub Pages deploy on push to main).
+- Deploy run: https://github.com/Instantiate-Sandbox/purple-rabbit-club/actions/runs/52897778727 (success).
+- Tests: 138 passing. Coverage: not collected (coverage.min 0).
+- Still needs human: visual check of art and touch pad on a real device.
