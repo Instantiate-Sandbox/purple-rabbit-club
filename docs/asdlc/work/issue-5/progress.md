@@ -16,3 +16,6 @@ Plan written (plan.md, 9 tasks). Next phase: implement.
 
 ## Resume here
 Implement done (tasks 1-9), verify.md written, all commands pass. Next phase: review (open PR). See verify.md "Needs human" for visual checks.
+
+## Resume here
+Verify re-run: lint, typecheck, test, build all pass. Next phase: review (open PR). Needs human: visual checks per verify.md.
