@@ -5,7 +5,7 @@ const orig = window.matchMedia;
 beforeEach(() => localStorage.clear());
 afterEach(() => { window.matchMedia = orig; });
 const pane = () => screen.queryByRole('complementary', { name: 'Instructions' });
-const h = (init: KeyboardEventInit = {}, target: EventTarget = window) => fireEvent.keyDown(target, { key: 'h', ...init });
+const h = (init: KeyboardEventInit = {}, target: Window | Element = window) => fireEvent.keyDown(target, { key: 'h', ...init });
 
 test('shows phase copy and hint, updates on phase change', () => {
   const { rerender } = render(<Instructions phase="search" />);
