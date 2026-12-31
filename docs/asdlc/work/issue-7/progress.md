@@ -15,3 +15,7 @@
 
 ## Verify phase
 - install, lint, typecheck, test (153 pass), build all pass. verify.md updated. Browser check remains under Needs human.
+
+## Review phase
+- feedback.md (team): "release it, I'll test after rollout". Noted; browser check in Needs human is accepted by the team and will be tested post-release.
+- Opening PR.
