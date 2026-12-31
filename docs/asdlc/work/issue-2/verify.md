@@ -27,7 +27,7 @@ Commands run (all pass): `pnpm lint`, `pnpm typecheck`, `pnpm test` (20 files, 9
 | 25 contrast | `theme/palette.test.ts` |
 
 ## Needs human
-- Copy `docs/asdlc/work/issue-2/workflows/{deploy,ci}.yml` to `.github/workflows/` (the bot token cannot push workflow files), and set Pages source to "GitHub Actions".
+- Set Pages source to "GitHub Actions" (workflows are already in `.github/workflows/`).
 - Visual WebGL check (scene, movement feel, Club catch challenge, hotel look) needs a real browser; r3f components are untested by design.
 - Real-device performance on low-end school machines.
 - Known simplifications: reloading mid-search restarts that search's timer; the 3D scene's hit areas/tuning are unplaytested.
