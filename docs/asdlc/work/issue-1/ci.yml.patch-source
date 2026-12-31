@@ -1,0 +1,11 @@
+# Stamped by asdlc:onboard. No stack yet: replace the step with the repo.yaml commands when code lands.
+name: ci
+on: { pull_request: {}, push: { branches: [main] } }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: No code to check yet
+        run: echo "No stack configured; see .asdlc/repo.yaml"
