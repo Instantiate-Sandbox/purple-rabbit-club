@@ -32,3 +32,9 @@ Phase: review. Open PR from asdlc/issue-2.
 - Per team feedback, review done in the foreground (no agent/background task). lint, typecheck, test (90 pass) and build re-run: all pass. Manual check: no network calls, footer link present, search cap 300 s.
 - PR opened from asdlc/issue-2.
 - Needs human: copy workflows to .github/workflows; enable Pages (GitHub Actions); visual WebGL check in a real browser.
+
+## Implement phase (review feedback round)
+- Reviewed independent notes. Removed feedback.md from the git index (harness file, not part of the PR).
+- Not fixable here: `main` has `.github/workflows/pages.yml` that uploads the unbuilt root; deleting/replacing it and adding `deploy.yml`/`ci.yml` needs the `workflows` permission, which the push token lacks.
+- Needs human: on merge, delete `.github/workflows/pages.yml` and copy `docs/asdlc/work/issue-2/workflows/{ci,deploy}.yml` to `.github/workflows/` (one deploy workflow only, avoids `pages` concurrency race); enable Pages (GitHub Actions); real-browser check of scenes (AC 4, 9, 20).
+- Known minor gap accepted: reloading mid-search restarts that search timer (AC 17 deviation, noted in verify.md).
