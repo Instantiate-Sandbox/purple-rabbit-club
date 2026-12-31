@@ -1,0 +1,34 @@
+# Contract between this repo and the ASDLC harness. Agents run THESE commands.
+# The repo has no code yet (README only), so every command is null. Fill them in with the first feature PR.
+version: 1
+app: purple-rabbit-club
+role: [home]
+stack: []                # no stack detected yet
+home_repo: Instantiate-Sandbox/purple-rabbit-club
+default_branch: main
+commands:
+  install:   null
+  lint:      null
+  typecheck: null
+  test:      null
+  coverage:  null
+  e2e:       null
+  build:     null
+coverage:
+  min: 0
+  ratchet: true
+protected_paths:
+  - ".github/workflows/**"
+  - "infra/**"
+  - "**/migrations/versions/*.py"
+services:
+  []
+timeouts:
+  command_minutes: 20
+network_allow:
+  []
+health:
+  staging: null
+  production: null
+release:
+  type: release-please
